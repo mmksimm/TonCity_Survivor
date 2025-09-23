@@ -76,5 +76,5 @@ class Database:
         set_clause = ", ".join([f"{k} = ${i+2}" for i, k in enumerate(kwargs.keys())])
         values = [expedition_id] + list(kwargs.values())
         async with self.pool.acquire() as conn:
-            row = await conn.fetchrow(f"UPDATE expeditions SET {set_clause} WHERE id = $1 RETURNING "*, *values)
+            row = await conn.fetchrow(f"UPDATE expeditions SET {set_clause} WHERE id = $1 RETURNING *", *values)
             return dict(row)
